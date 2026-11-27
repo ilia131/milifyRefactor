@@ -234,7 +234,7 @@ export const ArtistApiSlice = apiSlice.injectEndpoints({
       }
     >({
       query: ({ artist, albums }) =>
-        `album/${artist}/${albums}/`,
+        `album/${encodeURIComponent(artist)}/${encodeURIComponent(albums)}/`,
     }),
 
     getArtistsList: builder.query({

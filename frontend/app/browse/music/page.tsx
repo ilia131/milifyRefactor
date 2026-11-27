@@ -1,8 +1,6 @@
-'use client'
-import MusicFilterSlider from '@/components/MusicFilterSlider/MusicFilterSlider'
+import { PageHeading } from "@/features/catalog/ui/catalog";
+import { TrackCollection } from "@/features/catalog/ui/discovery";
 
-const Music = () => {
-  return <MusicFilterSlider/>
+export default function MusicPage() {
+  return <div className="catalog-page"><PageHeading title="آهنگ‌ها" /><TrackCollection fresh /><TrackCollection /></div>;
 }
-
-export default Music

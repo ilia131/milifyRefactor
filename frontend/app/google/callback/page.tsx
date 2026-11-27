@@ -192,6 +192,7 @@ export default function GoogleCallbackPage() {
   // LOAD GOOGLE SCRIPT
   // =====================================================
   useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID) return;
     const GOOGLE_SCRIPT = "https://accounts.google.com/gsi/client";
 
     const existingScript = document.querySelector(

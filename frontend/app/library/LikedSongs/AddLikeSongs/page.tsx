@@ -33,7 +33,7 @@ const AddPlayList = () => {
     useGetSuggestSongQuery(unique_id)
 
   const { data: recentlyData = [] } =
-    useGetRecentlyPlayedQuery(0)
+    useGetRecentlyPlayedQuery()
 
   // =========================
   // Recently Played

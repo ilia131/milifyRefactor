@@ -20,7 +20,7 @@ interface Props {
 }
 
 const ExploreGrid = ({ onOpen }: Props) => {
-  const { videos, thumbnails, loadVideos, loadMore, loading } = useShortVideos();
+  const { videos, thumbnails, loadVideos, loadMore, loading, attempted, isError } = useShortVideos();
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -59,7 +59,10 @@ const ExploreGrid = ({ onOpen }: Props) => {
         </div>
       )}
 
-      {/* {videos.length === 0 && <ExploreSkeleton />} */}
+      {attempted && !loading && isError && <div className="catalog-state" role="alert">
+        <p>دریافت شورتز انجام نشد.</p><button type="button" onClick={() => void loadVideos()}>تلاش دوباره</button>
+      </div>}
+      {attempted && !loading && !isError && videos.length === 0 && <p className="catalog-state">هنوز ویدیوی کوتاهی منتشر نشده است.</p>}
 
       <div className="grid grid-cols-3 auto-rows-[140px] gap-0.5">
         {videos.slice(0, renderCount).map((video, index) => {

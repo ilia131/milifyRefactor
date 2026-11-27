@@ -25,6 +25,9 @@ const SearchInputSection = ({scrolled}:Props) => {
   const { data, isLoading } = useGetSearchQuery(debouncedQuery,{
     skip: debouncedQuery.length < 1
   })
+  const topResult = data?.top_result;
+  const songs = data?.songs.results ?? [];
+  const artists = data?.artists.results ?? [];
   const handlePlaySong = (selectedSong: Song) => {
     const allSongs = data?.songs?.results || [];
     const index = allSongs.findIndex((s : Song) => s.id === selectedSong.id);
@@ -180,7 +183,7 @@ const SearchInputSection = ({scrolled}:Props) => {
 
         {/* TOP RESULT */}
 
-        {data?.top_result && (
+        {topResult && (
           <div className="mb-8">
             <h3 className="text-white/60 text-sm mb-3">
               Top Result
@@ -189,7 +192,7 @@ const SearchInputSection = ({scrolled}:Props) => {
             <div
               onClick={() =>
                 router.push(
-                  `/artist/${data.top_result.artistname}`
+                  topResult.type === "song" ? `/track/${encodeURIComponent(topResult.unique_id)}` : `/artist/${encodeURIComponent(topResult.artistname)}`
                 )
               }
               className="
@@ -209,12 +212,11 @@ const SearchInputSection = ({scrolled}:Props) => {
               "
             >
               <p className="text-white text-lg font-bold">
-                {data.top_result.title ||
-                  data.top_result.artistname}
+                {topResult.type === "song" ? topResult.title : topResult.artistname}
               </p>
 
               <p className="text-white/50 text-sm mt-1">
-                {data.top_result.type}
+                {topResult.type}
               </p>
             </div>
           </div>
@@ -222,14 +224,14 @@ const SearchInputSection = ({scrolled}:Props) => {
 
         {/* SONGS */}
 
-        {data?.songs?.results?.length > 0 && (
+        {songs.length > 0 && (
           <div className="mb-8">
             <h3 className="text-white/60 text-sm mb-3">
               Songs
             </h3>
 
             <div className="space-y-2">
-              {data.songs.results
+              {songs
                 .slice(0, 10)
                 .map((song: Song) => (
                   <div
@@ -286,14 +288,14 @@ const SearchInputSection = ({scrolled}:Props) => {
 
         {/* ARTISTS */}
 
-        {data?.artists?.results?.length > 0 && (
+        {artists.length > 0 && (
           <div>
             <h3 className="text-white/60 text-sm mb-3">
               Artists
             </h3>
 
             <div className="space-y-2">
-              {data.artists.results
+              {artists
                 .slice(0, 10)
                 .map((artist: Artist) => (
                   <div

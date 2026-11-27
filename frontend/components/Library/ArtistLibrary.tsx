@@ -22,7 +22,7 @@ const ArtistLibrary = ({   artist , playlist }: Props) => {
   const router = useRouter()
 
   return (
-    <div className="w-full relative top-42 pb-40 grid gap-3 px-4">
+    <div className="grid w-full min-w-0 gap-3 rounded-2xl bg-[var(--milify-surface)] p-4">
       {/* liked songs shortcut */}
       <Link href="/library/LikedSongs" className="flex gap-3 ">
         {/* Liked Songs SVG */}

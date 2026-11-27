@@ -9,7 +9,7 @@ const Login = () => {
 
 
   return (
-    <section className="flex flex-col justify-center px-4 pt-18.5 ">
+    <section className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-16">
       <LoginHeader />
       <LoginForm />
       <LoginFooter />

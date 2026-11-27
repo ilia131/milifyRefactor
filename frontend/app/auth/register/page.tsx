@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Logo from "@/shared/Logo/Logo";
 import Link from "next/link";
 
 import { useLoginMutation, useRegisterMutation } from "@/redux/services/authApiSlice";
@@ -209,7 +210,8 @@ export default function RegisterPage() {
 
           {/* Header */}
           <header className="mb-8 text-center">
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="flex items-center justify-center gap-2 text-3xl font-bold tracking-tight">
+              <Logo size={40} decorative />
               Milify
             </h1>
 

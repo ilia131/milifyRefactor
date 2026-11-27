@@ -36,7 +36,7 @@ export default function BottomNav() {
     },
     {
       name: "explore",
-      icon: <Logo />,
+      icon: <Logo decorative />,
       label: t("nav.explore"),
       href: "/explore",
     },

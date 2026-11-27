@@ -27,7 +27,7 @@ const SearchShortVideo = ({
 
   return (
     <div className="w-full mt-8.5 flex flex-col gap-4.5 pl-4.25 pr-3.5">
-      <SearchFilterTitle title={title} />
+      {title && <SearchFilterTitle title={title} />}
 
       {loading ? (
         <div className="flex h-45.75 w-full items-center justify-center">

@@ -1,9 +1,5 @@
-
-import HomePage from "./home/page";
+import Discovery from "@/features/catalog/ui/discovery";
 
 export default function Home() {
- 
-
-  return  <HomePage/>
-
+  return <Discovery publicPage />;
 }

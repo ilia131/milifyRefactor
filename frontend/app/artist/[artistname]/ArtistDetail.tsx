@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import ArtistHeroSection from "@/components/Artist/ArtistButtons/ArtistHeroSection";
 import ArtistContentSection from "@/components/Artist/ArtistButtons/ArtistContentSection";
 import Clips from "@/components/Artist/ArtistTabs/Clips/Clips";
@@ -194,6 +195,12 @@ const ArtistDetail = () => {
         songs={data?.songs ?? []}
 
       />
+
+      {data?.artistname && <div className="px-4 pt-4">
+        <Link className="catalog-secondary" href={`/artist/${encodeURIComponent(data.artistname)}/about`}>
+          دربارهٔ هنرمند
+        </Link>
+      </div>}
 
       {/* =====================================================
           Artist Subscription

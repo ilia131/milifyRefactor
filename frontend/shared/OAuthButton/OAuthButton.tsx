@@ -188,7 +188,8 @@ export const OAuthButton: React.FC<OAuthButtonProps> = ({
      رندر کردن دکمه رسمی گوگل
   --------------------------------------------- */
   useEffect(() => {
-    if (provider !== "Google") return;
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    if (provider !== "Google" || !clientId) return;
 
     let cancelled = false;
 
@@ -197,12 +198,6 @@ export const OAuthButton: React.FC<OAuthButtonProps> = ({
         await loadGoogleScript();
 
         if (cancelled || !window.google?.accounts?.id || !googleBtnRef.current) {
-          return;
-        }
-
-        const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-        if (!clientId) {
-          setError("NEXT_PUBLIC_GOOGLE_CLIENT_ID تعریف نشده");
           return;
         }
 

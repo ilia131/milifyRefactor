@@ -1,14 +1,5 @@
-
-import FilterSlider from "@/components/FilterSlider/FilterSlider";
-import BrowseLayout from "./layout";
-
-
+import Discovery from "@/features/catalog/ui/discovery";
 
 export default function BrowsePage() {
-    
-  return  (
-  <BrowseLayout>
-       <FilterSlider />
-  </BrowseLayout>
-)
+  return <Discovery />;
 }

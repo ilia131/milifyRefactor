@@ -1,4 +1,7 @@
 import { apiSlice } from "./apiSlice"
+import type { Song } from "../features/playerSlice";
+
+export interface RecentPlayback { id: number; song: Song; played_at: string }
 
 export interface CategorySong {
   id: number
@@ -42,11 +45,11 @@ export const songApiSlice = apiSlice.injectEndpoints({
       }),
     }),
 
-    getRecentlyPlayed: builder.query({
+    getRecentlyPlayed: builder.query<RecentPlayback[], void>({
       query: () => "/recently-played/",
     }),
 
-    getForYou: builder.query({
+    getForYou: builder.query<Song[], void>({
       query: () => "/recommendations/for-you/",
     }),
 

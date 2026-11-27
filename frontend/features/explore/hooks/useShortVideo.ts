@@ -16,7 +16,8 @@ export const useShortVideos = () => {
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const [trigger] = useLazyGetShortVideoQuery();
+  const [attempted, setAttempted] = useState(false);
+  const [trigger, { isError }] = useLazyGetShortVideoQuery();
 
   const extractCursor = (next: string | null) => {
     if (!next) return null;
@@ -52,6 +53,7 @@ export const useShortVideos = () => {
       await generateThumbnails(res.data.results);
     }
 
+    setAttempted(true);
     setLoading(false);
   }, [trigger]);
 
@@ -78,5 +80,5 @@ export const useShortVideos = () => {
     setLoading(false);
   }, [nextCursor, loading, trigger]);
 
-  return { videos, thumbnails, loading, loadVideos, loadMore , generateThumbnails };
+  return { videos, thumbnails, loading, attempted, isError, loadVideos, loadMore, generateThumbnails };
 };

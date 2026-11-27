@@ -831,19 +831,9 @@ async function createInstagramStory({
   // MILIFY LOGO
   // -----------------------------
 
-  ctx.fillStyle =
-    "rgba(255,255,255,0.95)";
-
-  ctx.font =
-    "bold 58px Arial";
-
+  const logo = await loadImage("/Icons/milify.png");
+  ctx.drawImage(logo, 90, 83, 84, 84);
   ctx.textAlign = "left";
-
-  ctx.fillText(
-    "milify",
-    90,
-    150
-  );
 
   // -----------------------------
   // SMALL LABEL

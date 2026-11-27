@@ -52,7 +52,7 @@ export function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    // document.documentElement.dir =
+    document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
 
     document.body.style.fontFamily =
       locale === "fa"

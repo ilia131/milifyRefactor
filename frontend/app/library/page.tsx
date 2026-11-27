@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { PageHeading } from "@/features/catalog/ui/catalog";
 import { useMemo, useState } from "react";
 
 import { FilterItem } from "@/components/FilterSlider/types";
@@ -37,10 +39,10 @@ const filters = [
 ];
 
 const Library = () => {
-  const { data: artists } =
+  const { data: artists, isLoading: artistsPending, isError: artistsFailed, refetch: refetchArtists } =
     useGetFavArtistsQuery(0);
 
-  const { data: playList } =
+  const { data: playList, isLoading: playlistsPending, isError: playlistsFailed, refetch: refetchPlaylists } =
     useGetUserPlaylistsQuery(0);
 
   const [activeFilter, setActiveFilter] =
@@ -154,11 +156,8 @@ const Library = () => {
       success(
         "Playlist created successfully."
       );
-    } catch (error ) {
-      console.error(
-        "Playlist creation failed:",
-        error
-      );
+    } catch {
+      error("ساخت پلی‌لیست انجام نشد. دوباره تلاش کن.");
     }
   };
 
@@ -167,7 +166,11 @@ const Library = () => {
   // =========================================================
 
   return (
-    <section>
+    <section className="catalog-page">
+      <div className="catalog-section-heading">
+        <PageHeading title="کتابخانهٔ من" description="پلی‌لیست‌ها و هنرمندان مورد علاقه‌ات را مدیریت کن." />
+        <Link className="catalog-secondary" href="/library/history">تاریخچهٔ پخش</Link>
+      </div>
       <HeaderSection
         filters={filters}
         activeFilter={activeFilter}
@@ -180,6 +183,13 @@ const Library = () => {
         setSearchTerm={setSearchTerm}
       />
 
+      {(artistsPending || playlistsPending) && <p className="catalog-state" role="status">در حال دریافت کتابخانه…</p>}
+      {(artistsFailed || playlistsFailed) && <div className="catalog-state" role="alert">
+        <p>بخشی از کتابخانه دریافت نشد.</p>
+        <button type="button" onClick={() => { void refetchArtists(); void refetchPlaylists(); }}>تلاش دوباره</button>
+      </div>}
+      {!(artistsPending || playlistsPending || artistsFailed || playlistsFailed) &&
+        !filteredArtists.length && !filteredPlaylists.length && <p className="catalog-state">{normalizedSearch ? "نتیجه‌ای در کتابخانه پیدا نشد." : "هنوز پلی‌لیست یا هنرمند مورد علاقه‌ای در این فهرست نیست."}</p>}
       <ArtistLibrary
         artist={filteredArtists}
         playlist={filteredPlaylists}
