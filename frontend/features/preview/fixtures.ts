@@ -17,7 +17,7 @@ export const previewFeatures = {
 
 export type PreviewFeature = keyof typeof previewFeatures;
 
-export const previewEnabled = process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
+export const previewEnabled = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_ENABLE_MOCKS === "true";
 
 export const products = [
   { id: "merch-hoodie", name: "هودی مشکی اجرا", description: "پنبه‌ای، با طرح مینیمال میلیفای روی سینه", price: 1290000, variants: ["M", "L", "XL"], category: "پوشاک" },
@@ -46,11 +46,6 @@ export const securityEvents = [
   { id: "event-01", action: "ورود موفق", device: "Chromium", date: "۱۴۰۵/۰۹/۰۵" },
   { id: "event-02", action: "تمدید نشست", device: "Android", date: "۱۴۰۵/۰۹/۰۴" },
   { id: "event-03", action: "خروج از دستگاه", device: "Safari", date: "۱۴۰۵/۰۹/۰۱" },
-];
-
-export const invoices = [
-  { id: "demo-invoice-01", title: "اشتراک ویژهٔ ماهانه", amount: 129000, date: "۱۴۰۵/۰۹/۰۵", status: "نمونهٔ پرداخت‌شده" },
-  { id: "demo-invoice-02", title: "تمدید ماهانه", amount: 129000, date: "۱۴۰۵/۰۸/۰۵", status: "نمونهٔ لغوشده" },
 ];
 
 export const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";

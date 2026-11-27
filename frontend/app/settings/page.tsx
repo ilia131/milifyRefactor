@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   ChevronLeft,
   UserRound,
+  Users,
   Bell,
   Lock,
   LogOut,
@@ -28,6 +29,12 @@ const vazirmatn = Vazirmatn({
 
 const settingItems = [
   {
+    icon: Users,
+    title: "هنرمندان مورد علاقه",
+    description: "انتخاب هنرمندان برای کتابخانه",
+    href: "/auth/favorite-artist",
+  },
+  {
     icon: UserRound,
     title: "اطلاعات حساب",
     description: "نام، ایمیل و اطلاعات پروفایل",
@@ -43,7 +50,7 @@ const settingItems = [
     icon: Lock,
     title: "امنیت و ورود",
     description: "رمز عبور و امنیت حساب",
-    href: "settings/change-password",
+    href: "/settings/change-password",
   },
 ];
 

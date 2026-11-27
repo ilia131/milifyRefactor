@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { demoCode, devices, invoices, money, securityEvents } from "./fixtures";
+import { demoCode, devices, securityEvents } from "./fixtures";
 
 export function Otp() {
   const [code, setCode] = useState("");
@@ -84,18 +84,5 @@ export function Preferences() {
 }
 
 export function Invoices() {
-  const [selection, setSelection] = useState<string>();
-  const invoice = invoices.find(item => item.id === selection);
-  return <>
-    <section className="catalog-card preview-flow">
-      {invoices.map(item => <article className="preview-row" key={item.id}>
-        <div><strong>{item.title}</strong><p>{item.date} · {item.status}</p></div>
-        <button className="catalog-secondary" type="button" onClick={() => setSelection(item.id)}>جزئیات</button>
-      </article>)}
-    </section>
-    {invoice && <section className="catalog-state preview-flow" aria-label="جزئیات فاکتور نمونه">
-      <h2>{invoice.title}</h2><p>{invoice.status} · {money(invoice.amount)}</p><bdi>{invoice.id}</bdi>
-      <button type="button" onClick={() => setSelection(undefined)}>بستن جزئیات</button>
-    </section>}
-  </>;
+  return <p className="catalog-state">سرویس فاکتور شخصی در دسترس نیست.</p>;
 }

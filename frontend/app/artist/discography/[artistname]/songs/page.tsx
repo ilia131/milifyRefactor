@@ -20,7 +20,7 @@ export default function ArtistSongsPage() {
     threshold: 0,
   });
 
-  const { data, isLoading, isFetching, hasNextPage, fetchNextPage, isError } =
+  const { data, isLoading, isFetching, hasNextPage, fetchNextPage, isError, refetch } =
     useArtistSongPagesInfiniteQuery(artistname);
 
   const songs = useMemo(() => data?.pages.flatMap((page) => page.results) ?? [], [data]);
@@ -91,7 +91,7 @@ export default function ArtistSongsPage() {
 
   return (
     <main className="min-h-screen w-full bg-[#121212] text-white">
-      <div className="mx-auto min-h-screen w-full max-w-[440px] overflow-hidden">
+      <div className="mx-auto min-h-screen w-full max-w-5xl overflow-hidden">
 
         {/* ================= HERO ================= */}
 
@@ -401,10 +401,16 @@ export default function ArtistSongsPage() {
 
           <div className="mb-2 px-2">
             <h2 className="text-[20px] font-bold">
-              All songs
+              همهٔ آهنگ‌ها
             </h2>
           </div>
 
+          {isError && <div className="catalog-state mb-4" role="alert">
+            <p>دریافت آهنگ‌ها ممکن نشد.</p>
+            <button type="button" onClick={() => void (hasNextPage && songs.length > 0 ? fetchNextPage() : refetch())}>
+              تلاش دوباره
+            </button>
+          </div>}
           {isLoading ? (
             <div className="flex flex-col gap-2">
 
@@ -470,7 +476,7 @@ export default function ArtistSongsPage() {
               ))}
 
             </div>
-          ) : (
+          ) : !isError && (
             <div
               className="
                 flex min-h-[220px]
@@ -521,11 +527,11 @@ export default function ArtistSongsPage() {
               </div>
 
               <p className="text-[15px] font-semibold">
-                No songs yet
+                هنوز آهنگی منتشر نشده است
               </p>
 
               <p className="mt-1 text-[13px] text-[#777]">
-                This artist   hasnt released any songs.
+                آهنگ‌های این هنرمند پس از انتشار اینجا نمایش داده می‌شوند.
               </p>
             </div>
           )}

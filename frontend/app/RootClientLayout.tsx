@@ -3,10 +3,11 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Compass, Headphones, History, Library, Menu, Search, Sparkles, Users } from "lucide-react";
+import { Compass, Headphones, History, Library, Menu, Search, Sparkles, Users } from "lucide-react";
 import BottomNav from "@/shared/BottomNav/BottomNav";
 import MenuBar from "@/shared/MenuBar/MenuBar";
 import Logo from "@/shared/Logo/Logo";
+import { NotificationPopover } from "@/features/notifications/Notifications";
 import MusicPlayerProvider from "@/shared/MusicPlayer/MusicPlayerProvider";
 import MusicOptionsSheet from "@/shared/ui/BottomSheet/MusicOptionsSheet";
 import PlaylistSelectorSheet from "@/components/Library/PlaylistSelectorSheet";
@@ -58,7 +59,7 @@ export default function RootClientLayout({ children }: { children: React.ReactNo
           <div className="milify-top-actions">
             <Link className="milify-premium-link" href="/browse/trackpacks"><Sparkles size={16} /> اشتراک ویژه</Link>
             {authenticated ? <>
-              <Link className="milify-icon" href="/notifications" aria-label="اعلان‌ها"><Bell size={19} /></Link>
+              <NotificationPopover />
               <button className="milify-icon" type="button" aria-label="منوی حساب" onClick={() => dispatch(openMenu())}><Menu size={21} /></button>
             </> : <Link className="catalog-secondary" href="/auth/login">ورود</Link>}
           </div>

@@ -58,19 +58,15 @@ export function Product() {
 }
 
 export function Cart({ checkout = false }: { checkout?: boolean }) {
-  const { cart, order, changeQuantity, submitOrder } = usePreviewSession();
-  const [failure, setFailure] = useState(false);
-  const [declined, setDeclined] = useState(false);
+  const { cart, changeQuantity } = usePreviewSession();
   const lines = cart.flatMap(line => {
     const product = products.find(item => item.id === line.productId);
     return product ? [{ ...line, product }] : [];
   });
   const total = lines.reduce((sum, line) => sum + line.quantity * line.product.price, 0);
   if (!lines.length) return <section className="catalog-state preview-flow">
-    <p role="status">{checkout && order ? "سفارش آزمایشی ثبت شد. هیچ مبلغی کسر نشد." : "سبد نمونه خالی است."}</p>
-    <Link className="catalog-secondary" href={checkout && order ? "/preview/orders" : "/preview/merch"}>
-      {checkout && order ? "مشاهده سفارش آزمایشی" : "مرور فروشگاه"}
-    </Link>
+    <p role="status">سبد نمونه خالی است.</p>
+    <Link className="catalog-secondary" href="/preview/merch">مرور فروشگاه</Link>
   </section>;
 
   return <div className="preview-split">
@@ -89,26 +85,11 @@ export function Cart({ checkout = false }: { checkout?: boolean }) {
     </section>
     <section className="catalog-card preview-flow">
       <h2>جمع نمونه</h2><strong>{money(total)}</strong>
-      {checkout ? <>
-        <label className="preview-check"><input type="checkbox" checked={failure} onChange={event => setFailure(event.target.checked)} /> شبیه‌سازی خطای پرداخت</label>
-        <button className="catalog-primary" type="button" onClick={() => {
-          setDeclined(failure);
-          if (!failure) submitOrder(total);
-        }}>شبیه‌سازی پرداخت</button>
-        {declined && <p role="alert">پرداخت نمونه رد شد. سبد محفوظ است.</p>}
-      </> : <Link className="catalog-primary" href="/preview/checkout"><ShoppingCart size={17} /> ادامهٔ تسویهٔ آزمایشی</Link>}
+      {checkout ? <p role="status">درگاه پرداخت فروشگاه در دسترس نیست.</p> : <Link className="catalog-primary" href="/preview/checkout"><ShoppingCart size={17} /> ادامهٔ تسویهٔ آزمایشی</Link>}
     </section>
   </div>;
 }
 
 export function Orders() {
-  const { order } = usePreviewSession();
-  if (!order) return <div className="catalog-state preview-flow">
-    <p>هنوز سفارش آزمایشی ثبت نشده است.</p><Link className="catalog-secondary" href="/preview/merch">شروع نمونهٔ خرید</Link>
-  </div>;
-  return <section className="catalog-card preview-flow">
-    <h2>سفارش آزمایشی <bdi>{order.id}</bdi></h2>
-    <div className="preview-row"><span>{order.items} کالا</span><strong>{money(order.total)}</strong></div>
-    <ol className="preview-list"><li>سفارش نمونه ثبت شد</li><li>آماده‌سازی و ارسال در این پیش‌نمایش انجام نمی‌شود</li></ol>
-  </section>;
+  return <p className="catalog-state">سرویس پیگیری سفارش فروشگاه در دسترس نیست.</p>;
 }

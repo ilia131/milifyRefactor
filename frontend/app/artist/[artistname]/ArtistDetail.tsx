@@ -38,6 +38,8 @@ const ArtistDetail = () => {
   const {
     data,
     isLoading,
+    isError,
+    refetch,
   } = useArtistDetailQuery(artistname);
 
   // =========================================================
@@ -174,8 +176,15 @@ const ArtistDetail = () => {
   // =========================================================
 
   if (isLoading) {
-    return null;
+    return <main className="catalog-page"><p className="catalog-state" role="status">در حال دریافت هنرمند…</p></main>;
   }
+
+  if (isError || !data) return <main className="catalog-page">
+    <div className="catalog-state" role="alert">
+      <p>اطلاعات هنرمند در دسترس نیست.</p>
+      <button type="button" onClick={() => void refetch()}>تلاش دوباره</button>
+    </div>
+  </main>;
 
   // =========================================================
   // Render
@@ -577,7 +586,8 @@ const ArtistDetail = () => {
 
       ) : (
 
-        <Clips artistname={artistname} shortvideo={data?.shorts}  />
+        data.shorts?.length ? <Clips artistname={artistname} shortvideo={data.shorts} /> :
+          <p className="catalog-state mx-4 mt-4">هنوز شورتزی از این هنرمند منتشر نشده است.</p>
 
       )}
 

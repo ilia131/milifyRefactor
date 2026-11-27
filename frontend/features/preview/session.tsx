@@ -3,20 +3,16 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export type CartLine = { productId: string; variant: string; quantity: number };
-export type DemoOrder = { id: string; total: number; items: number };
 
 interface PreviewSession {
   cart: CartLine[];
-  order: DemoOrder | null;
   changeQuantity: (productId: string, variant: string, delta: number) => void;
-  submitOrder: (total: number) => void;
 }
 
 const Context = createContext<PreviewSession | null>(null);
 
 export function PreviewSessionProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([]);
-  const [order, setOrder] = useState<DemoOrder | null>(null);
 
   function changeQuantity(productId: string, variant: string, delta: number) {
     setCart(previous => {
@@ -28,13 +24,7 @@ export function PreviewSessionProvider({ children }: { children: ReactNode }) {
     });
   }
 
-  function submitOrder(total: number) {
-    if (!cart.length) return;
-    setOrder({ id: "demo-order-01", total, items: cart.reduce((sum, line) => sum + line.quantity, 0) });
-    setCart([]);
-  }
-
-  return <Context.Provider value={{ cart, order, changeQuantity, submitOrder }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ cart, changeQuantity }}>{children}</Context.Provider>;
 }
 
 export function usePreviewSession() {
